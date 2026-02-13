@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Automated Quiz Contest</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts for premium typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- particles background container -->
+        <div id="particles-js"></div>
+
+        <!-- Start Screen -->
+        <div id="start-screen" class="screen fade-in">
+            <div class="content-card">
+                <h1 class="title">Quiz <span class="highlight">Contest</span></h1>
+                <p class="subtitle">Test your knowledge with 90 seconds on the clock!</p>
+                <div class="rules">
+                    <div class="rule-item">⏱️ 90s per question</div>
+                    <div class="rule-item">🏆 High score wins</div>
+                    <div class="rule-item">🚫 No going back</div>
+                </div>
+                <button id="start-btn" class="btn primary-btn">Start Quiz</button>
+            </div>
+        </div>
+
+        <!-- Quiz Screen (hidden initially) -->
+        <div id="quiz-screen" class="screen hidden">
+            <div class="quiz-header">
+                <div class="timer-container">
+                    <svg class="timer-ring" width="60" height="60">
+                        <circle class="timer-ring-circle-bg" stroke="rgba(255,255,255,0.1)" stroke-width="4"
+                            fill="transparent" r="26" cx="30" cy="30" />
+                        <circle id="timer-ring-circle" class="timer-ring-circle" stroke="#00d4ff" stroke-width="4"
+                            fill="transparent" r="26" cx="30" cy="30" />
+                    </svg>
+                    <div id="timer" class="timer-text">90</div>
+                </div>
+                <div class="score-badge">Score: <span id="current-score">0</span></div>
+            </div>
+
+            <div class="progress-container">
+                <div id="progress-bar" class="progress-bar"></div>
+            </div>
+
+            <div class="question-card glass-effect">
+                <h2 id="question" class="question-text">Loading question...</h2>
+                <div id="options" class="options-grid"></div>
+            </div>
+
+            <div class="controls">
+                <div class="question-counter">Question <span id="question-number">1</span>/<span
+                        id="total-questions">10</span></div>
+                <button id="next-btn" class="btn secondary-btn" disabled>Next Question</button>
+            </div>
+        </div>
+
+        <!-- Results Screen (hidden initially) -->
+        <div id="results-screen" class="screen hidden">
+            <div class="content-card results-card">
+                <div class="trophy-icon">🏆</div>
+                <h2>Quiz Completed!</h2>
+                <p>Your Final Score</p>
+                <div class="final-score-display">
+                    <span id="final-score">0</span>
+                    <span class="total-score">/ <span id="total-score-display">0</span></span>
+                </div>
+                <p id="feedback-text" class="feedback-text">Good effort!</p>
+                <button id="restart-btn" class="btn primary-btn">Play Again</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Canvas for confetti -->
+    <canvas id="confetti-canvas"></canvas>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
